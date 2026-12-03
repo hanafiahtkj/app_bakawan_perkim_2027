@@ -1,0 +1,76 @@
+@layer components {
+    /* ─── Base ─── */
+    .badge {
+        @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+    }
+
+    /* ─── Sizes ─── */
+    .badge-xxs {
+        @apply text-xxs px-1.5 py-0.5;
+    }
+    .badge-xs {
+        @apply px-2 py-0.5 text-xs;
+    }
+    .badge-sm {
+        @apply px-2.5 py-0.5 text-sm;
+    }
+
+    /* ─── Variants (tinted bg + colored text) ─── */
+    .badge-primary {
+        background-color: color-mix(in srgb, var(--primary-color) 12%, transparent);
+        color: var(--primary-color);
+    }
+
+    .dark .badge-primary {
+        background-color: color-mix(in srgb, var(--primary-color) 24%, transparent);
+        color: color-mix(in srgb, var(--primary-color) 72%, #ffffff);
+    }
+
+    .badge-secondary {
+        color: var(--color-text);
+        background-color: var(--color-surface-muted);
+    }
+
+    .badge-info {
+        @apply bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400;
+    }
+
+    .badge-success {
+        @apply bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400;
+    }
+
+    .badge-warning {
+        @apply bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-400;
+    }
+
+    .badge-error,
+    .badge-danger {
+        @apply bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-400;
+    }
+}
+
+/* ─── Notification badges (bordered variant) ─── */
+.notification-badge {
+    @apply inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium;
+}
+
+.notification-badge-success {
+    @apply border-green-200 bg-green-50 text-green-700 dark:border-green-900/50 dark:bg-green-900/20 dark:text-green-400;
+}
+
+.notification-badge-info {
+    @apply border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-900/50 dark:bg-blue-900/20 dark:text-blue-400;
+}
+
+.notification-badge-warning {
+    @apply border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/50 dark:bg-amber-900/20 dark:text-amber-400;
+}
+
+.notification-badge-error,
+.notification-badge-danger {
+    @apply border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-900/20 dark:text-red-400;
+}
+
+.notification-badge-default {
+    @apply border-(--card-border) bg-(--color-surface-muted) text-(--color-text-muted);
+}
